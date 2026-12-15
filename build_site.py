@@ -36,6 +36,11 @@ CATEGORIES = [
     {"slug": "chopsticks",  "name": "Chopsticks",     "icon": "Ⅱ", "desc": "Rice husk chopsticks and chopstick sets."},
     {"slug": "lunch-boxes", "name": "Lunch Boxes",    "icon": "▢", "desc": "Compact reusable boxes for meals on the go."},
     {"slug": "tea-sets",    "name": "Tea Sets",       "icon": "◍", "desc": "Tea cups and saucers made from rice husk fiber."},
+    {"slug": "kids-tableware", "name": "Kids Tableware", "icon": "◇", "desc": "Children's dining sets: divided plate, bowl, cup and utensils in rice husk fiber."},
+    {"slug": "cutting-boards", "name": "Cutting Boards", "icon": "▭", "desc": "Rice husk cutting boards in listed sizes and finishes."},
+    {"slug": "rolling-pins", "name": "Rolling Pins",   "icon": "━", "desc": "Reusable rice husk rolling pins for dough and baking."},
+    {"slug": "soap-dishes", "name": "Soap Dishes",     "icon": "▱", "desc": "Rice husk soap dishes and trays."},
+    {"slug": "spoons",      "name": "Spoons",          "icon": "♧", "desc": "Reusable rice husk spoons and serving utensils."},
 ]
 
 # 每条：slug, cat, name, code, img, specs(dict), intro, bullets(list)
@@ -98,6 +103,43 @@ PRODUCTS = [
          specs=[("Size", "To be confirmed"), ("Material", "Rice husk fiber, food-grade"), ("Type", "Saucer"), ("Heat resistance", "−30 °C to 120 °C")],
          intro="A matching saucer to sit under the tea cup. Detailed dimensions and images will be added once the product photography is available.",
          bullets=["Matching saucer", "BPA-free material", "Reusable"], placeholder=True),
+    # ---- Kids tableware ----
+    dict(slug="kids-dining-set", cat="kids-tableware", name="Kids Dining Set", code="KX-KID-SET", img="kids-dining-set.jpg",
+         specs=[("Pieces", "Divided plate, bowl, cup, spoon, fork"), ("Bowl", "250 ml / 100 g"), ("Material", "Rice husk fiber, food-grade"), ("Heat resistance", "−30 °C to 120 °C")],
+         intro="A children's dining set built around a divided plate, with a bowl, cup, spoon and fork. The double-ear bowl is sized at 250 ml.",
+         bullets=["Five-piece children's set", "Divided plate and double-ear bowl", "BPA-free and reusable"]),
+    # ---- Cutting boards (目录级陈列，不写指南/养护/场景) ----
+    dict(slug="cutting-board-natural", cat="cutting-boards", name="Rice Husk Cutting Board, Natural Set", code="KX-CBD-NAT", img="cutting-board-natural-set.jpg",
+         specs=[("Sizes", "460 × 340 × 8.5 mm / 400 × 280 × 8.5 mm / 300 × 230 × 8.5 mm"), ("Material", "Rice husk fiber with food-grade starch binder"), ("Thickness", "8.5 mm"), ("Heat resistance", "−30 °C to 120 °C")],
+         intro="Rice husk cutting boards in three listed sizes with a hanging hole. Natural fiber finish, sold as a set.",
+         bullets=["Three listed sizes", "8.5 mm thickness", "BPA-free and plastic-free"]),
+    dict(slug="cutting-board-rim", cat="cutting-boards", name="Rice Husk Cutting Board with Colour Rim", code="KX-CBD-RIM", img="cutting-board-colour-rim.jpg",
+         specs=[("Sizes", "460 × 340 × 8.5 mm / 400 × 280 × 8.5 mm / 300 × 230 × 8.5 mm"), ("Material", "Rice husk fiber with food-grade starch binder"), ("Thickness", "8.5 mm"), ("Heat resistance", "−30 °C to 120 °C")],
+         intro="A rice husk cutting board with a colour-trimmed rim and hanging hole. Listed in the same three sizes as the natural finish.",
+         bullets=["Colour rim finish", "Three listed sizes", "Reusable and SGS tested for food contact"]),
+    # ---- Rolling pins ----
+    dict(slug="rolling-pin-pair", cat="rolling-pins", name="Rolling Pins, Pair", code="KX-RPN-PAIR", img="rolling-pin-pair.jpg",
+         specs=[("Size", "280 mm"), ("Weight", "230 g each"), ("Material", "Rice husk fiber, food-grade"), ("Heat resistance", "−30 °C to 120 °C")],
+         intro="A pair of smooth, tapered rolling pins in rice husk fiber. Each measures 280 mm and weighs 230 g.",
+         bullets=["Two pins per set", "280 mm length", "Smooth, lightweight finish"]),
+    dict(slug="rolling-pin-single", cat="rolling-pins", name="Rolling Pin, Single", code="KX-RPN-SGL", img="rolling-pin-single.jpg",
+         specs=[("Size", "280 mm"), ("Weight", "230 g"), ("Material", "Rice husk fiber, food-grade"), ("Heat resistance", "−30 °C to 120 °C")],
+         intro="A single tapered rolling pin for dough and baking. The 280 mm body has a smooth, ergonomic profile.",
+         bullets=["280 mm length", "230 g weight", "Plastic-free and reusable"]),
+    # ---- Soap dishes (占位，等图) ----
+    dict(slug="soap-dish", cat="soap-dishes", name="Rice Husk Soap Dish", code="KX-SAP-DSH", img=None,
+         specs=[("Size", "To be confirmed"), ("Material", "Rice husk fiber, food-grade"), ("Type", "Soap dish / tray"), ("Heat resistance", "−30 °C to 120 °C")],
+         intro="A rice husk soap dish for bar soap. Detailed dimensions and images will be added once the product photography is available.",
+         bullets=["Rice husk fiber tray", "Reusable design", "Plastic-free material"], placeholder=True),
+    # ---- Spoons (占位，等图) ----
+    dict(slug="rice-husk-spoon", cat="spoons", name="Rice Husk Spoon", code="KX-SPN-STD", img=None,
+         specs=[("Size", "To be confirmed"), ("Material", "Rice husk fiber, food-grade"), ("Type", "Reusable spoon"), ("Heat resistance", "−30 °C to 120 °C")],
+         intro="A reusable spoon in rice husk fiber. Detailed dimensions and images will be added once the product photography is available.",
+         bullets=["Reusable spoon", "BPA-free material", "SGS tested for food contact"], placeholder=True),
+    dict(slug="serving-spoon", cat="spoons", name="Serving Spoon", code="KX-SPN-SRV", img=None,
+         specs=[("Size", "To be confirmed"), ("Material", "Rice husk fiber, food-grade"), ("Type", "Serving spoon"), ("Heat resistance", "−30 °C to 120 °C")],
+         intro="A larger rice husk spoon for serving. Detailed dimensions and images will be added once the product photography is available.",
+         bullets=["Serving size", "Plastic-free material", "Reusable"], placeholder=True),
 ]
 
 PROD_BY_SLUG = {p["slug"]: p for p in PRODUCTS}
@@ -213,7 +255,7 @@ def build_home():
   <div class="hero-inner">
     <div class="eyebrow">PRODUCT CATALOGUE · SHENYANG KAIXIN TECHNOLOGY · SINCE 2016</div>
     <h1>Rice husk tableware,<br>listed by product type.</h1>
-    <p class="hero-lead">A straightforward catalogue of reusable rice husk products — bowls, plates, cups, chopsticks, lunch boxes and tea sets. Each item is made from rice husk fiber and SGS tested for food contact.</p>
+    <p class="hero-lead">A straightforward catalogue of reusable rice husk products — bowls, plates, cups, chopsticks, lunch boxes, tea sets, kids tableware, cutting boards, rolling pins, soap dishes and spoons. Each item is made from rice husk fiber and SGS tested for food contact.</p>
     <div class="hero-badges"><span>BPA-free</span><span>Plastic-free</span><span>Reusable</span><span>SGS tested</span></div>
   </div>
 </section>
@@ -223,7 +265,7 @@ def build_home():
 <div class="grid">{"".join(product_card(p) for p in hot)}</div></section>
 <section class="cta-band"><div><div class="eyebrow">ENQUIRIES</div><h2>Need specifications or a quotation?</h2><p>Send a note with the product code and quantity. We will reply with the specification sheet and available options.</p></div><a class="btn" href="/contact.html">Contact us →</a></section>
 '''
-    return page("Rice Husk Products Catalogue", "Browse rice husk bowls, plates, cups, chopsticks, lunch boxes and tea sets by product type. BPA-free, plastic-free, reusable and SGS tested for food contact.", SITE + "/index.html", "", body)
+    return page("Rice Husk Products Catalogue", "Browse rice husk bowls, plates, cups, chopsticks, lunch boxes, kids tableware, cutting boards, rolling pins, soap dishes and spoons by product type. BPA-free, plastic-free, reusable and SGS tested for food contact.", SITE + "/index.html", "", body)
 
 
 def build_category(c):
@@ -270,7 +312,7 @@ def build_about():
 <section class="section prose"><h2>Who we are</h2>
 <p>Shenyang Kaixin Technology Co., Ltd. has been making rice husk tableware since 2016. The company works with rice husk fiber to produce reusable items for everyday food service and home use.</p>
 <h2>What this site covers</h2>
-<p>This site is a product catalogue. It lists our rice husk products by type — bowls, plates, cups, chopsticks, lunch boxes and tea sets — with dimensions, materials and handling notes on each page. It is not a buying guide or a customisation site.</p>
+<p>This site is a product catalogue. It lists our rice husk products by type — bowls, plates, cups, chopsticks, lunch boxes, tea sets, kids tableware, cutting boards, rolling pins, soap dishes and spoons — with dimensions, materials and handling notes on each page. Entries are kept short and factual.</p>
 <h2>Materials and testing</h2>
 <p>Products on this site are made from rice husk fiber with a food-grade binder. They are BPA-free, plastic-free and reusable. Production is supported by SGS testing for food contact.</p>
 <h2>Enquiries</h2>
