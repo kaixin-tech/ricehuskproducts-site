@@ -28,6 +28,12 @@ ITEMS = [
     ("02-cup/product-2.jpg", "cup-color-set.jpg"),
     ("05-lunch-box/product-1.jpg", "lunch-box-closed.jpg"),
     ("05-lunch-box/product-2.jpg", "lunch-box-open.jpg"),
+    # 新增品类（2026-12-15）
+    ("10-kids-set/product-1.jpg", "kids-dining-set.jpg"),
+    ("01-chopping-board/product-3.jpg", "cutting-board-natural-set.jpg"),
+    ("01-chopping-board/product-1.jpg", "cutting-board-colour-rim.jpg"),
+    ("08-rolling-pin/product-1.jpg", "rolling-pin-pair.jpg"),
+    ("08-rolling-pin/product-2.jpg", "rolling-pin-single.jpg"),
 ]
 
 
@@ -65,11 +71,19 @@ def strip_corner_logo(arr):
     限定在左上区域；产品为暖棕色系，不在清除范围内。"""
     h, w = arr.shape[:2]
     r = arr[..., 0].astype(np.int16); g = arr[..., 1].astype(np.int16); b = arr[..., 2].astype(np.int16)
-    # logo 色：仅高饱和绿/橙（浅棕碗边不会被误判）；不膨胀，避免误伤产品
-    mark = ((g > r + 25) & (g > b + 30) & (g > 110)) | ((r > g + 45) & (g > b + 25) & (r > 160))
+    # logo 色：高饱和绿/橙 + 浅色描边绿（菜板/儿童餐具图的 logo 是浅绿轮廓）
+    # 严格限定左上角 34%×34% 区域：所有棚拍图产品居中，logo 区为空白，不碰产品本体
+    strong = ((g > r + 25) & (g > b + 30) & (g > 110)) | ((r > g + 45) & (g > b + 25) & (r > 160))
+    soft = (g > r + 4) & (g > b + 4) & (g > 120) & (r > 90)  # 浅绿描边 logo
     region = np.zeros((h, w), dtype=bool)
-    region[:int(h * 0.30), :int(w * 0.30)] = True
-    mark = mark & region
+    region[:int(h * 0.34), :int(w * 0.34)] = True
+    mark = (strong | soft) & region
+    # 轻微膨胀吃掉描边抗锯齿，但仅在 logo 区内
+    for _ in range(2):
+        m = mark.copy()
+        m[1:, :] |= mark[:-1, :]; m[:-1, :] |= mark[1:, :]
+        m[:, 1:] |= mark[:, :-1]; m[:, :-1] |= mark[:, 1:]
+        mark = m & region
     arr[mark] = OAT
     return arr
 
